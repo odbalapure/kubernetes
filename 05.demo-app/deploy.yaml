@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: hello-app
+  name: hello-app
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: hello-app
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: hello-app
+    spec:
+      containers:
+      - image: ombalapure/hello-app:latest
+        name: hello-app
+        ports:
+        - containerPort: 80
+        resources: {}
+status: {}

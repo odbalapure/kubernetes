@@ -1,0 +1,7 @@
+apiVersion: v1
+data:
+  first: om
+  second: balapure
+kind: ConfigMap
+metadata:
+  name: first-cm

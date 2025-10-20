@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: hello
+  name: hello
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hello
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: hello
+    spec:
+      containers:
+      # - image: ombalapure/hello-app:v3
+      # Using a private repo
+
+      - image: ombalapure/hello-app-secret:v1
+        # Everytime the pod starts, pull the latest image
+        imagePullPolicy: Always
+        name: hello-app
+        # Env. variables
+        # env:
+        #   - name: APP_NAME 
+        #     value: 'K8s'
+        # Config map
+        # env:
+        #   - name: FIRST_NAME
+        #     valueFrom:
+        #       configMapKeyRef:
+        #         name: first-cm
+        #         key: first
+        #   - name: LAST_NAME
+        #     valueFrom:
+        #       configMapKeyRef:
+        #         name: first-cm
+        #         key: second
+        # Referencing complete config map object
+        envFrom:
+          - configMapRef:
+              name: first-cm
+        ports:
+        - containerPort: 3000
+      
+      # NOTE: Must be `containers` level
+      imagePullSecrets:
+          - name: first-docker-secret
+status: {}

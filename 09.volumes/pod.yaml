@@ -1,0 +1,41 @@
+# Empty Dir
+# apiVersion: v1
+# kind: Pod
+# metadata:
+#   name: nginx
+#   labels:
+#     app: nginx
+# spec:
+#   volumes:
+#     - name: nginx-storage
+#       emptyDir: {}
+#   containers:
+#     - name: nginx
+#       image: nginx:latest
+#       volumeMounts:
+#       - name: nginx-storage
+#         mountPath: /usr/share/nginx/html
+#       ports:
+#         - containerPort: 80 
+
+
+# Persistent Volume
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+  labels:
+    app: nginx
+spec:
+  volumes:
+    - name: first-pvc
+      persistentVolumeClaim:
+        claimName: first-pvc
+  containers:
+    - name: nginx
+      image: nginx:latest
+      volumeMounts:
+        - name: first-pvc
+          mountPath: /usr/share/nginx/html
+      ports:
+        - containerPort: 80
